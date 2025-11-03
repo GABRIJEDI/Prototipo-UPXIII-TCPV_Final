@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Doe+</title>
+    <link rel="stylesheet" href="/Prototipo UPXIII TCPV/css/style.css">
+</head>
+<body class="form-page">
+
+    <header class="simple-header">
+         <img src="img/doe+ logo.png" alt="Logo Doe+" class="logo-image">
+    </header>
+
+    <main class="form-container">
+        <div class="card login-card">
+            <h2>Acesse sua conta</h2>
+
+            <div class="user-switch">
+                <button class="switch-btn active" id="user-login-btn">Doador/Usuário</button>
+                <button class="switch-btn" id="ong-login-btn">ONG Parceira</button>
+            </div>
+
+            <form action="#">
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <a href="ongs_search.html" id="login-submit-btn" class="submit-btn primary-btn">Entrar</a>
+
+                <div class="form-footer-links">
+                    <a href="#" id="forgot-password-link">Esqueci a Senha</a> 
+                    <span>Não tem conta? <a href="cadastro.html" class="link-register">Cadastre-se</a></span>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 Projeto UPXIII - Grupo TCPV.</p>
+    </footer>
+
+    <div id="forgot-password-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Recuperação de Senha</h3>
+            <p>Insira seu e-mail para receber um link de redefinição.</p>
+            <form>
+                <div class="input-group">
+                    <label for="recovery-email">E-mail</label>
+                    <input type="email" id="recovery-email" name="recovery-email" required>
+                </div>
+                <button type="submit" class="submit-btn primary-btn" style="width: 100%;">Enviar</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        
+        const userBtn = document.getElementById('user-login-btn');
+        const ongBtn = document.getElementById('ong-login-btn');
+        const submitBtn = document.getElementById('login-submit-btn');
+
+        userBtn.onclick = function() {
+            userBtn.classList.add('active');
+            ongBtn.classList.remove('active');
+            submitBtn.href = 'ongs_search.html'; 
+        }
+
+        ongBtn.onclick = function() {
+            ongBtn.classList.add('active');
+            userBtn.classList.remove('active');
+            submitBtn.href = 'ong_dashboard.html'; 
+        }
+        
+  
+        const modal = document.getElementById('forgot-password-modal');
+        const link = document.getElementById('forgot-password-link');
+        const span = document.getElementsByClassName('close-btn')[0];
+
+        link.onclick = function(e) {
+            e.preventDefault();
+            modal.style.display = 'flex';
+        }
+
+        span.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

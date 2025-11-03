@@ -1,0 +1,764 @@
+/*
+    -----------------------------------------------------------------------
+    ESTILOS CSS UNIFICADOS - PROTÓTIPO DOE+ (FINAL E CORRIGIDO - Header Tradicional)
+    -----------------------------------------------------------------------
+*/
+
+/* VARIÁVEIS DE CORES E CONFIGURAÇÕES GLOBAIS */
+:root {
+    --primary-color: #1a4d7c; /* Azul Profundo / Confiança */
+    --secondary-color: #00a877; /* Verde Aqua / Crescimento e Ação */
+    --accent-color: #ffc107; /* Amarelo / Destaque e Alerta */
+    --text-color: #333d47; /* Azul Marinho Escuro para Texto */
+    --light-text: #f7f9fb;
+    --background-light: #f7f9fb; /* Fundo Levemente Acinzentado */
+    --background-dark: rgba(0, 0, 0, 0.7);
+    --shadow-subtle: 0 3px 10px rgba(0, 0, 0, 0.05); /* Sombra Suave */
+    --shadow-card: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* RESET BÁSICO E TIPOGRAFIA */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-color);
+    background-color: var(--background-light);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+/* ------------------ CABEÇALHO (TRADICIONAL - ROLA COM A PÁGINA) ------------------ */
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: white;
+    box-shadow: var(--shadow-subtle);
+    position: static; /* CORREÇÃO FINAL: Garante que o header role com o conteúdo */
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+}
+
+.logo-image {
+    max-height: 40px;
+    width: auto;
+}
+
+.logo-text {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-left: 5px;
+}
+
+.logo-text .plus {
+    color: var(--secondary-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-button {
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    border: 1px solid var(--primary-color);
+}
+
+.primary-btn:hover {
+    background-color: #14375b;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.secondary-btn:hover {
+    background-color: rgba(26, 77, 124, 0.05);
+}
+
+.cta-button {
+    text-decoration: none;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 16px 35px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: 700;
+    display: inline-block;
+    box-shadow: 0 8px 15px rgba(0, 168, 119, 0.3);
+    transition: all 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #008f65;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 168, 119, 0.4);
+}
+
+.submit-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+/* ------------------ REMOÇÃO DE CÓDIGOS DE COMPENSAÇÃO DE LAYOUT ------------------ */
+
+/* REMOVIDO: .main-layout e padding-top em content-wrapper, pois o header não é mais fixo */
+
+.content-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 0; /* GARANTE QUE NÃO HAJA MAIS ESPAÇAMENTO INDEVIDO */
+}
+
+.main-layout {
+    /* Removido padding-top: 70px; */
+    flex-grow: 1;
+}
+
+.hero-section {
+    /* Removido padding-top e margin-top: 70px; */
+    min-height: 100vh;
+}
+.form-container, .hero-section {
+    padding-top: 0 !important;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.3s;
+}
+
+.tag {
+    display: inline-block;
+    background-color: #e0f8f1;
+    color: var(--secondary-color);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+    margin-right: 8px;
+    margin-bottom: 5px;
+}
+
+/* ------------------ RODAPÉ (FOOTER) ------------------ */
+
+.main-footer {
+    padding: 25px 50px;
+    background-color: var(--primary-color);
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    font-size: 0.9em;
+    border-top: 5px solid var(--secondary-color);
+    margin-top: auto;
+}
+
+/* ------------------ TELA 1: HERO SECTION ------------------ */
+
+.hero-section {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-image: url('img/fundo_impacto_profissional.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    background-color: rgba(0, 0, 0, 0.6);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    max-width: 900px;
+    padding: 40px;
+    color: var(--light-text);
+    z-index: 10;
+}
+
+.hero-content h1 {
+    font-size: 4.2em;
+    margin-bottom: 25px;
+    font-weight: 900;
+    line-height: 1.1;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.hero-content p {
+    font-size: 1.6em;
+    margin-bottom: 40px;
+    font-weight: 300;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* ------------------ TELA 2 & 3: FORMULÁRIO GERAL ------------------ */
+
+.form-page {
+    background-image: url('img/background_forms.jpg');
+    background-size: cover;
+    background-position: center;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-container {
+    padding: 100px 20px 50px;
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card h2 {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.input-group label {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.input-group input,
+.config-form textarea {
+    border: 2px solid #e0e6e9;
+    border-radius: 5px;
+}
+
+.input-group input:focus,
+.config-form textarea:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(0, 168, 119, 0.2);
+}
+
+.user-switch {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #eee;
+}
+
+.switch-btn {
+    flex-grow: 1;
+    padding: 10px 0;
+    font-size: 1em;
+    font-weight: 600;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #999;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.switch-btn.active {
+    color: var(--secondary-color);
+    border-bottom-color: var(--secondary-color);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    padding: 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 350px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+}
+
+
+/* ------------------ TELA 4: PESQUISA DE ONGs ------------------ */
+
+.page-header-area {
+    padding: 40px 50px 20px; 
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto; 
+}
+
+.page-title {
+    padding: 0; 
+    margin-bottom: 20px; 
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 2.8em; 
+    line-height: 1.2;
+}
+
+.search-section {
+    padding: 0; 
+    margin-bottom: 40px; 
+}
+
+.search-input {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 18px 25px;
+    font-size: 1.2em;
+    border-radius: 30px; 
+    border: 1px solid #ddd;
+    box-shadow: var(--shadow-subtle);
+}
+
+.main-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 3fr; 
+    gap: 40px;
+    padding: 0 50px 50px;
+}
+
+.sidebar-filters {
+    background-color: white;
+    border: 1px solid #eee;
+    box-shadow: var(--shadow-subtle);
+    border-radius: 8px;
+    height: fit-content;
+    position: sticky;
+    top: 20px; /* Ajuste para ser "sticky" apenas em relação à rolagem do MAIN */
+}
+
+.sidebar-filters h3 {
+    color: var(--primary-color);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.input-filter {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.special-project-link {
+    background-color: #fffae6;
+    color: #a88500;
+    border: 1px solid #ffeb99;
+    font-weight: 700;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.results-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.ong-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: var(--shadow-subtle);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+}
+
+.ong-card:hover {
+    box-shadow: var(--shadow-card);
+    transform: translateY(-5px);
+}
+
+.card-image-placeholder {
+    height: 180px;
+    background-color: var(--primary-color);
+    color: white;
+    background-image: url('img/placeholder_ong_impacto.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px 8px 0 0;
+    font-weight: 600;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-content h3 {
+    font-size: 1.4em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.cta-card-btn {
+    margin-top: 20px;
+    border-radius: 5px;
+}
+
+/* ------------------ TELA 5: PERFIL DO USUÁRIO ------------------ */
+
+.profile-container {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.profile-card {
+    box-shadow: var(--shadow-card);
+    width: 100%;
+    max-width: 800px;
+    padding: 30px;
+}
+
+.profile-photo-placeholder {
+    width: 120px;
+    height: 120px;
+    background-color: #e6f7ff;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid var(--secondary-color);
+}
+
+.stat-item h3 {
+    color: var(--secondary-color);
+    font-weight: 800;
+    font-size: 2em;
+}
+
+.profile-section h3 {
+    color: var(--primary-color);
+    border-left: 4px solid var(--secondary-color);
+    padding-left: 10px;
+    margin-bottom: 15px;
+}
+
+.donation-history {
+    list-style: none;
+    padding: 0;
+}
+
+.donation-history li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.history-value {
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.followed-ongs {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.ong-follow-item {
+    text-decoration: none;
+    padding: 8px 15px;
+    background-color: #f0f4f7;
+    border-radius: 20px;
+    color: var(--text-color);
+    transition: background-color 0.3s;
+}
+
+/* ------------------ TELA 6: DASHBOARD DA ONG ------------------ */
+
+.ong-dashboard-container {
+    padding: 40px 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.subtitle-dashboard {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.stat-box {
+    box-shadow: var(--shadow-subtle);
+    border-left: 5px solid var(--secondary-color);
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.stat-value {
+    color: var(--primary-color);
+    font-weight: 800;
+    font-size: 1.8em;
+}
+
+.config-section {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-subtle);
+}
+
+.config-section h2 {
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.config-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.config-form .input-group:nth-child(3) {
+    grid-column: 1 / -1; 
+}
+
+.config-form textarea {
+    resize: vertical;
+}
+
+.special-feature-btn {
+    background-color: var(--accent-color);
+    color: var(--text-color) !important;
+    border-color: var(--accent-color) !important;
+    font-weight: 700;
+}
+
+.special-feature-btn:hover {
+    background-color: #e0ac00 !important;
+}
+
+/* ------------------ TELA 7: DETALHES DA ONG (PÚBLICA) ------------------ */
+
+.ong-details-container {
+    padding: 0; 
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.ong-header-banner {
+    background-color: #e8f5f4;
+    border-bottom: 3px solid var(--secondary-color);
+    padding: 40px 50px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.ong-logo-placeholder {
+    width: 120px;
+    height: 120px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: var(--shadow-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--primary-color);
+    flex-shrink: 0;
+}
+
+.main-content-flex {
+    display: flex;
+    padding: 30px 50px 50px;
+    gap: 40px;
+}
+
+.ong-description-section {
+    flex: 3;
+}
+
+.donation-sidebar {
+    flex: 1;
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+    min-width: 280px;
+}
+
+.donation-box {
+    background-color: var(--secondary-color);
+    padding: 30px;
+    border-radius: 10px;
+    color: white;
+}
+
+.donate-btn {
+    background-color: var(--accent-color);
+    color: var(--text-color);
+    box-shadow: 0 4px 8px rgba(255, 193, 7, 0.4);
+}
+
+/* ------------------ TELA 8: PROJETOS GOVERNAMENTAIS ------------------ */
+
+.project-highlight-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background-color: #fff8e1;
+    border: 1px solid var(--accent-color);
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+}
+
+.highlight-icon {
+    font-size: 4em;
+    flex-shrink: 0;
+}
+
+.status-open {
+    background-color: var(--secondary-color);
+    color: white;
+    font-weight: 600;
+}
+.status-closed {
+    background-color: #e0e6eb;
+    color: #6a7c8e;
+    font-weight: 600;
+}
+
+/* ------------------ RESPONSIVIDADE FINAL ------------------ */
+
+@media (max-width: 992px) {
+    .main-header {
+        padding: 15px 20px;
+    }
+    
+    .page-header-area {
+        padding: 30px 20px 15px;
+    }
+
+    .page-title {
+        font-size: 2em;
+        margin-bottom: 15px;
+    }
+
+    .search-section {
+        margin-bottom: 30px;
+    }
+    
+    .main-content-grid {
+        grid-template-columns: 1fr; 
+        padding: 0 20px 20px;
+    }
+    
+    .sidebar-filters {
+        position: static;
+        margin-bottom: 20px;
+    }
+
+    .main-content-flex {
+        flex-direction: column;
+        padding: 30px 20px 20px;
+    }
+    
+    .donation-sidebar {
+        position: static;
+        min-width: 100%;
+    }
+    
+    .ong-header-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.8em;
+    }
+    .hero-content p {
+        font-size: 1.2em;
+    }
+}

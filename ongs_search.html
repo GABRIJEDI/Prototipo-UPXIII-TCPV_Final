@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisar ONGs | Doe+</title>
+    <link rel="stylesheet" href="/Prototipo UPXIII TCPV/css/style.css">
+</head>
+<body class="main-layout">
+
+    <header class="main-header">
+        <a href="index.html" class="logo-link">
+            <img src="img/doe+ logo.png" alt="Logo Doe+" class="logo-image">
+            <div class="logo-text">Doe<span class="plus">+</span></div>
+        </a>
+        <nav class="nav-links">
+            <a href="user_profile.html" class="nav-button secondary-btn">Meu Perfil</a> 
+            <a href="index.html" class="nav-button primary-btn">Sair</a>
+        </nav>
+    </header>
+
+    <main class="content-wrapper">
+        
+        <div class="page-header-area">
+            <h1 class="page-title">Encontre o Projeto Ideal para seu Investimento Social</h1>
+            <div class="search-section">
+                <input type="text" placeholder="Buscar ONGs por nome, causa ou localidade..." class="search-input">
+            </div>
+        </div>
+
+        <div class="main-content-grid">
+            
+            <aside class="sidebar-filters card">
+                <h3>Filtrar por Categoria</h3>
+                <div class="filter-group">
+                    <label><input type="checkbox" checked> Educação e Inclusão</label>
+                    <label><input type="checkbox"> Meio Ambiente e Sustentabilidade</label>
+                    <label><input type="checkbox"> Saúde e Bem-Estar</label>
+                    <label><input type="checkbox"> Direitos Humanos</label>
+                </div>
+
+                <h3>Localização</h3>
+                <input type="text" placeholder="Estado ou Município" class="input-filter">
+                
+                <h3>Recursos Especiais</h3>
+                <a href="#" class="special-project-link">
+                    <span class="icon">☀️</span> Projetos que Buscam Energia Limpa
+                </a>
+            </aside>
+
+            <section class="results-container">
+                
+                <div class="ong-card">
+                    <div class="card-image-placeholder" style="background-image: url('img/ong_exemplo_1.jpg');">
+                        ONG Raízes
+                    </div>
+                    <div class="card-content">
+                        <h3>Instituto Raízes do Futuro</h3>
+                        <p>Atua no combate à evasão escolar e fornece cursos profissionalizantes em tecnologia para jovens em situação de vulnerabilidade.</p>
+                        <span class="tag">Educação</span> <span class="tag">Tecnologia</span>
+                        <a href="ong_details.html" class="cta-card-btn primary-btn submit-btn">Ver Detalhes</a> 
+                    </div>
+                </div>
+
+                <div class="ong-card">
+                    <div class="card-image-placeholder" style="background-image: url('img/ong_exemplo_2.jpg');">
+                        ONG Guardiões
+                    </div>
+                    <div class="card-content">
+                        <h3>Guardiões da Mata Atlântica</h3>
+                        <p>Focados na recuperação de áreas degradadas e na conscientização sobre o uso sustentável de recursos hídricos e florestais no Sul do país.</p>
+                        <span class="tag">Meio Ambiente</span> <span class="tag">Sustentabilidade</span>
+                        <a href="ong_details.html" class="cta-card-btn primary-btn submit-btn">Ver Detalhes</a>
+                    </div>
+                </div>
+                
+                <div class="ong-card">
+                    <div class="card-image-placeholder">Saúde e Vida</div>
+                    <div class="card-content">
+                        <h3>Mãos que Curam</h3>
+                        <p>Oferece suporte médico e psicológico a famílias de baixa renda afetadas por doenças crônicas na capital.</p>
+                        <span class="tag">Saúde</span> <span class="tag">Bem-Estar</span>
+                        <a href="ong_details.html" class="cta-card-btn primary-btn submit-btn">Ver Detalhes</a>
+                    </div>
+                </div>
+                
+                <div class="ong-card">
+                    <div class="card-image-placeholder">Direitos</div>
+                    <div class="card-content">
+                        <h3>Fronteiras da Cidadania</h3>
+                        <p>Trabalha na defesa dos direitos de grupos minoritários e na promoção da inclusão social e legal.</p>
+                        <span class="tag">Direitos Humanos</span> <span class="tag">Inclusão</span>
+                        <a href="ong_details.html" class="cta-card-btn primary-btn submit-btn">Ver Detalhes</a>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 Projeto UPX | Soluções Sustentáveis.</p>
+    </footer>
+</body>
+</html>
